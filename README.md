@@ -1,112 +1,114 @@
-# PayrollSuite v2.0 — Hướng dẫn sử dụng cho Kế toán
+# PayrollSuite v2.0 — User Guide for Accounting
 
-**PayrollSuite** là phần mềm hỗ trợ phòng Kế toán thực hiện 3 nghiệp vụ chính trên Windows một cách an toàn và chính xác:
+> **Vietnamese User Guide:** A formatted Vietnamese PDF guide (`HUONG_DAN_SU_DUNG.pdf`) is included in the project folder and the Release ZIP package for easy reading after extraction.
 
-1. **Chi hộ lương và Tạm ứng lương** (xuất tệp ngân hàng ACB và Ngoài ACB theo đúng mẫu gốc).
-2. **Chấm công và Tăng ca (`B_CC+OT`)** kết hợp quản lý ngày lễ Việt Nam.
-3. **Quản lý Danh sách nhân sự gốc, Báo cáo đối chiếu và Sao lưu / Khôi phục.**
+**PayrollSuite** is a Windows desktop application designed to help Accounting teams perform 3 core workflows safely and accurately:
 
----
-
-## 1. Yêu cầu máy tính và Cách khởi chạy
-
-### Yêu cầu máy tính
-- Hệ điều hành **Windows 10 hoặc Windows 11 (64-bit)**.
-- Đã cài đặt **Microsoft Excel** (bản chạy trên máy tính) để phần mềm xuất tệp `.xls` / `.xlsx` và kiểm tra đối chiếu công thức chính xác.
-
-### Cách khởi chạy ứng dụng
-1. Giải nén (nếu đang ở dạng tệp `.zip`) và mở thư mục chứa phần mềm.
-2. Nháy đúp vào tệp **`PayrollSuite.exe`** để mở phần mềm (không cần cài đặt thêm công cụ phụ trợ).
-3. **Lưu ý khi di chuyển sang máy tính khác:** Hãy chép **nguyên cả thư mục chứa phần mềm** (giữ nguyên cả tệp `PayrollSuite.exe` và thư mục `_internal` bên cạnh). Toàn bộ dữ liệu làm việc của bạn (cài đặt, lịch ngày lễ, danh sách nhân sự gốc, bản sao lưu, tệp xuất ngân hàng và nhật ký) sẽ được tự động tạo và lưu gọn trong thư mục **`data/`** nằm ngay cạnh `PayrollSuite.exe`.
-
-### Tùy chỉnh giao diện và Cài đặt chung
-- Thanh công cụ phía trên cho phép chuyển nhanh ngôn ngữ **VI / EN** và mở **Cài đặt** (biểu tượng bánh răng).
-- Trong **Cài đặt**, kế toán có thể chọn: giao diện **Sáng** (dịu mắt) hoặc **Tối**, cỡ chữ **90% đến 140%** (phím tắt nhanh `Ctrl +`, `Ctrl -`, `Ctrl 0`), độ thoáng dòng, định dạng dấu phân cách hàng nghìn, hiển thị số 0, **Đổi tên VNI sang tiếng Việt có dấu khi xem trước**, cố định cột định danh, **Xác nhận trước khi ghi**, tự mở thư mục kết quả sau khi xuất và **Số ngày giữ bản sao lưu** (tối thiểu 7 ngày).
-- Thanh điều hướng bên trái có nút **Thu gọn** (`Ctrl + B`) để mở rộng diện tích bảng số liệu.
+1. **Payroll Disbursement & Salary Advances** (exporting ACB and Non-ACB bank transfer files strictly matching the original bank templates).
+2. **Timekeeping & Overtime (`B_CC+OT`)** integrated with Vietnamese holiday management.
+3. **Master Employee Directory Management, Reconciliation Reports, and Backup / Restore.**
 
 ---
 
-## 2. Hướng dẫn sử dụng từng Tab nghiệp vụ
+## 1. System Requirements and Getting Started
 
-### Tab 1 — Chi hộ lương và Tạm ứng lương
+### System Requirements
+- **Windows 10 or Windows 11 (64-bit)**.
+- **Microsoft Excel** (desktop version) installed so the application can export `.xls` / `.xlsx` files and verify formula reconciliation accurately.
 
-**Mục tiêu:** Đọc số tiền từ Bảng lương tháng hoặc Bảng tạm ứng lương, điền sang tệp mẫu ngân hàng (ACB và Ngoài ACB) thành **tệp xuất hoàn toàn mới**, đồng thời tạo báo cáo đối chiếu `.xlsx`.
+### How to Launch the Application
+1. Extract the package (if downloaded as a `.zip` file) and open the application folder.
+2. Double-click **`PayrollSuite.exe`** to launch the application (no additional tools or installation required).
+3. **Note when moving to another computer:** Copy the **entire application folder** (keeping both `PayrollSuite.exe` and the adjacent `_internal` folder together). All working data (settings, holiday calendar, master employee directory, backups, bank export files, and logs) will be automatically created and stored neatly inside the **`data/`** folder next to `PayrollSuite.exe`.
 
-**Các bước thực hiện:**
-1. Chọn chế độ **Lương tháng** (tệp có sẵn cột Số tài khoản) hoặc **Tạm ứng lương** (tệp không có cột Số tài khoản, phần mềm tự tra cứu từ Danh sách nhân sự gốc theo Số thẻ).
-2. Bấm **Chọn tệp nguồn** và chọn Bảng lương hoặc Bảng tạm ứng. Phần mềm tự chọn sheet phù hợp nhất (ví dụ `HLCK05.26 (2)`), bạn vẫn có thể đổi sang sheet khác bằng danh sách chọn.
-3. Chọn **Kỳ lương (Tháng / Năm)** và bật/tắt tùy chọn đồng bộ **Tiêu đề** và **Nội dung giao dịch** nếu cần.
-4. Ở mục **Tệp mẫu ngân hàng đích**, thêm 1 hoặc nhiều tệp mẫu (ACB / Ngoài ACB). Nếu biểu mẫu có thay đổi vị trí cột, bấm **Ghép cột dữ liệu** để chọn lại cột chính xác.
-5. Bấm **Phân tích**. Kiểm tra 4 thẻ tổng hợp ở đầu trang:
-   - **Nhân viên ghi / nguồn**
-   - **Tổng tiền chi dự kiến** (kèm tổng phần bỏ qua / chờ xác nhận)
-   - **Tổng tiền thực tế trong tệp xuất** (bao gồm cả số tiền cũ giữ lại nếu có)
-   - **Ngoại lệ chưa xử lý**
-6. Kiểm tra danh sách ở ngăn **Ngoại lệ** bên phải. Bạn có thể bấm **Tra cứu mã** để xem giải thích đời thường cho toàn bộ mã **X1 đến X10**. Chọn phương án xử lý cho từng dòng (hoặc dùng **Xử lý nhanh theo nhóm** rồi xác nhận).
-7. Khi toàn bộ ngoại lệ đã được xác nhận và không có lỗi chặn, bấm **Xuất tệp** → xác nhận trong hộp thoại. Phần mềm sẽ tạo tệp ngân hàng mới và tệp `BaoCao_DoiChieu_...xlsx` trong thư mục `data/output/`.
-
-### Tab 2 — Chấm công (`B_CC+OT`) và Quản lý Ngày lễ
-
-**Mục tiêu:** Tự động điền lưới chấm công Ca 1 (ngày công) và Ca 2/3/4 (tăng ca) trên sheet `B_CC+OT` sao cho khớp số liệu bảng lương đối chiếu, giữ nguyên 100% công thức cấu trúc của tệp.
-
-**Các bước thực hiện:**
-1. Bấm **Chọn tệp...** để chọn tệp bảng lương có sheet `B_CC+OT`.
-2. Chọn **Kỳ chấm công (Tháng / Năm)** cần lập. Nếu đổi sang tháng mới, phần mềm tự động cập nhật kỳ ở `C2`/`C3` và công thức ngày dòng 5.
-3. Khi cần chỉnh lịch nghỉ lễ của năm, bấm **Quản lý Ngày lễ**:
-   - Xem đầy đủ ngày lễ cố định hằng năm (bao gồm 24/11), ngày nghỉ Tết/lễ theo năm và ngày đi làm bù.
-   - Có thể Thêm, Sửa, Xóa, bật/tắt từng mục, bật/tắt nghỉ bù khi lễ rơi vào Chủ nhật hoặc bấm **Khôi phục mặc định**.
-4. Bấm **Thiết lập chấm công** nếu muốn đổi chế độ phân bổ tăng ca (Tự động phân bổ hoặc Để trống) và giới hạn giờ tối đa mỗi ngày cho Ca 2, Ca 3, Ca 4.
-5. Bấm **Phân tích** rồi kiểm tra cả 2 tab con:
-   - **Đối chiếu bảng lương:** So sánh số liệu bảng lương gốc với kết quả phần mềm điền và cột Chênh lệch (những dòng có chênh lệch được làm nổi bật để bạn rà soát ngay).
-   - **Chấm công (Lưới 31 ngày):** Hiển thị đầy đủ tiêu đề 2 dòng (Ngày và Thứ). Cột **Chủ nhật** tô nền xanh lá nhạt giống bảng Excel gốc, **Ngày lễ** tô nền xanh lam, **Ngày đi làm bù** tô nền tím nhạt.
-   - Quy tắc ký hiệu ngày công: Phần mềm giữ nguyên chính xác phần lẻ ngày công (ví dụ `0,63`), điền `X` cho ngày công nguyên (kể cả ngày lễ hưởng lương), `N` cho nửa công và không xuất ký hiệu `"L"`. Bạn có thể nháy đúp trực tiếp vào từng ô trên lưới 31 ngày để chỉnh tay (Ca 2/3 tự chặn nhập vào ngày lễ và Chủ nhật).
-6. Nếu đổi sang kỳ mới và có nhân sự trên `B_CC+OT` không nằm trong bảng lương đối chiếu, thanh nhắc màu vàng sẽ xuất hiện — bạn cần chọn tường minh **Giữ nguyên** hoặc **Xóa trắng công** trước khi ghi.
-7. Bấm **Cập nhật tệp gốc (Tự động sao lưu)** và xác nhận. Phần mềm sẽ tự sao lưu tệp gốc, cập nhật đúng vùng ô chấm công và kiểm tra đối chiếu toàn bộ công thức ngay sau khi ghi.
-
-### Tab 3 — Nhân sự gốc
-
-**Mục tiêu:** Lưu trữ danh sách nhân sự chuẩn dùng chung để đối chiếu tài khoản ngân hàng (đặc biệt cần thiết cho Bảng tạm ứng không có cột Số tài khoản).
-
-- **Tìm kiếm và Lọc:** Tìm nhanh theo Số thẻ, Họ tên (có dấu hoặc không dấu), Số tài khoản hoặc Bộ phận; lọc theo **Tất cả / Đang hoạt động / Đã ẩn**.
-- **Thêm mới / Sửa / Ẩn hoặc Hiện:** Phần mềm giữ nguyên số 0 ở đầu Số thẻ và Số tài khoản, hỗ trợ mã nhân sự đặc thù như `4/7/2012`, đồng thời tự chặn trùng Số thẻ và trùng Số tài khoản.
-- **Đồng bộ từ Excel (2 bước an toàn):** Bấm **Đồng bộ từ Excel** → chọn tệp nguồn và sheet → bấm **Xem trước thay đổi** để kiểm tra số người thêm mới, cập nhật hoặc cảnh báo trùng khóa → chỉ khi bấm **Xác nhận lưu** phần mềm mới cập nhật và tự tạo bản sao lưu trước khi lưu.
-- **Lịch sử thay đổi:** Theo dõi rõ ai đã thêm, sửa hoặc ẩn/hiện nhân sự vào thời điểm nào.
-
-### Tab 4 — Báo cáo và Sao lưu
-
-- **Báo cáo đối chiếu gần đây:** Hiển thị danh sách các báo cáo `.xlsx` mới nhất. Chọn 1 dòng rồi bấm **Mở bằng Excel** hoặc **Mở thư mục**.
-- **Bản sao lưu theo thời gian:** Quản lý tập trung toàn bộ bản sao lưu của Nhân sự gốc, Chi hộ lương và Chấm công.
-  - **Khôi phục:** Chọn bản sao lưu cần lấy lại → bấm **Khôi phục** → chọn tệp đích và xác nhận. Phần mềm luôn kiểm tra độ toàn vẹn của bản sao lưu, chặn lệch đuôi tệp và tự tạo thêm một bản dự phòng cho tệp hiện tại trước khi khôi phục.
-  - **Dọn bản sao lưu cũ:** Chỉ xóa các bản cũ quá số ngày cấu hình, đồng thời **luôn khóa bảo vệ tuyệt đối mọi bản dưới 7 ngày** và **luôn giữ lại ít nhất 1 bản gần nhất cho mỗi tệp gốc**.
-- **Mở thư mục nhật ký:** Mở nhanh thư mục `data/logs/` khi cần xem hoặc gửi nhật ký kỹ thuật.
+### Interface Customization and General Settings
+- The top toolbar lets you quickly switch languages (**VI / EN**) and open **Settings** (gear icon).
+- Inside **Settings**, accountants can configure: **Light** (eye-friendly) or **Dark** theme, font scale from **90% to 140%** (shortcuts `Ctrl +`, `Ctrl -`, `Ctrl 0`), row spacing, thousands separator format, zero display, **Convert VNI names to accented Vietnamese in preview**, freeze identifier columns, **Confirm before writing**, auto-open output folder after export, and **Backup retention days** (minimum 7 days).
+- The left navigation bar has a **Collapse** button (`Ctrl + B`) to expand the data table viewing area.
 
 ---
 
-## 3. Các quy tắc an toàn bắt buộc cần nhớ
+## 2. Module-by-Module User Guide
 
-1. **Không bao giờ tự quyết định thay kế toán (đặc biệt là ngoại lệ `X5`):**
-   - Khi một nhân sự có trong tệp ngân hàng mẫu nhưng **không có trong bảng lương hoặc bảng tạm ứng kỳ này**, phần mềm luôn cảnh báo và xếp vào mã **`X5`**, **tuyệt đối không chọn sẵn phương án** và tạm chặn nút **Xuất tệp**.
-   - Kế toán phải chủ động chọn 1 trong 4 phương án:
-     - **Bỏ qua:** Không ghi đè dòng này trên tệp xuất.
-     - **Giữ nguyên:** Giữ nguyên giá trị hiện có của dòng này trên tệp xuất.
-     - **Đặt 0:** Ghi số `0` vào ô số tiền *(lưu ý: nhiều ngân hàng sẽ từ chối lệnh có số tiền bằng 0)*.
-     - **Xóa giá trị:** Xóa trống ô số tiền của dòng này trên tệp xuất.
-   - Nếu chọn **Bỏ qua** hoặc **Giữ nguyên** đối với dòng đang có số tiền cũ trên tệp mẫu ngân hàng, màn hình sẽ hiện cảnh báo màu vàng và cộng rõ khoản tiền cũ này vào thẻ **Tổng tiền thực tế trong tệp xuất** để tránh chuyển nhầm.
-2. **Bảo vệ tuyệt đối tệp mẫu gốc khi Chi hộ lương:**
-   - Phần mềm **không bao giờ sửa trực tiếp tệp mẫu ngân hàng**. Mọi kết quả đều được sao chép sang tệp mới trong `data/output/`, sau đó kiểm tra đối chiếu từng ô và đối chiếu tổng cột số tiền thực tế. Nếu phát hiện dù chỉ 1 ô sai lệch, phần mềm tự động xóa tệp mới vừa tạo để bạn không bao giờ gửi nhầm tệp lỗi lên ngân hàng.
-3. **Sao lưu tự động và Tự khôi phục khi Chấm công (`B_CC+OT`):**
-   - Trước khi ghi vào tệp bảng lương, phần mềm luôn lưu một bản sao lưu có dấu thời gian trong `data/backup/` và giữ nguyên định dạng `.xls`/`.xlsx` gốc.
-   - Sau khi ghi xong, phần mềm tự kiểm tra toàn bộ công thức cấu trúc, ngày dòng 5, bảng lương đối chiếu và 0 lỗi công thức mới. Nếu phát sinh bất kỳ lỗi nào, phần mềm **tự động khôi phục 100% nguyên trạng tệp gốc từ bản sao lưu**.
+### Tab 1 — Payroll Disbursement & Salary Advances
+
+**Goal:** Read amounts from the Monthly Payroll or Salary Advance workbook, populate them into bank template files (ACB and Non-ACB) as **brand-new output files**, and generate an `.xlsx` reconciliation report.
+
+**Steps:**
+1. Choose **Monthly Payroll** mode (source file already has a Bank Account Number column) or **Salary Advance** mode (source file has no Bank Account Number column; the app automatically looks it up from the Master Employee Directory by Employee ID).
+2. Click **Select Source File** and choose the Payroll or Salary Advance workbook. The app automatically selects the most suitable sheet (e.g. `HLCK05.26 (2)`), and you can switch to another sheet via the dropdown.
+3. Select the **Payroll Period (Month / Year)** and toggle synchronization for **Title** and **Transaction Description** if needed.
+4. Under **Target Bank Templates**, add one or more template files (ACB / Non-ACB). If a template's column layout has changed, click **Map Data Columns** to select the exact columns.
+5. Click **Analyze**. Review the 4 summary cards at the top:
+   - **Employees Written / Source**
+   - **Expected Total Payout** (along with skipped / pending confirmation totals)
+   - **Actual Total in Export File** (including any retained prior amounts if applicable)
+   - **Unresolved Exceptions**
+6. Review the list in the **Exceptions** panel on the right. You can click **Code Reference** to view plain-language explanations for all codes **X1 through X10**. Choose a resolution for each row (or use **Batch Action by Group** and confirm).
+7. Once all exceptions are confirmed and there are no blocking errors, click **Export Files** → confirm in the dialog. The app generates the new bank files and `BaoCao_DoiChieu_...xlsx` inside `data/output/`.
+
+### Tab 2 — Timekeeping (`B_CC+OT`) & Holiday Management
+
+**Goal:** Automatically populate the Shift 1 (attendance days) and Shift 2/3/4 (overtime) grid on the `B_CC+OT` sheet so it matches the reconciliation payroll figures while preserving 100% of the workbook's structural formulas.
+
+**Steps:**
+1. Click **Select File...** to choose the payroll workbook containing the `B_CC+OT` sheet.
+2. Select the **Timekeeping Period (Month / Year)**. When switching to a new month, the app automatically updates the period in `C2`/`C3` and the row 5 date formulas.
+3. To adjust the annual holiday calendar, click **Holiday Management**:
+   - View all fixed annual holidays (including November 24), yearly Tet/public holidays, and compensatory working days.
+   - Add, Edit, Delete, toggle individual entries, toggle compensatory leave when a holiday falls on Sunday, or click **Restore Defaults**.
+4. Click **Timekeeping Settings** to change the overtime distribution mode (Auto-distribute or Leave blank) and daily maximum hour limits for Shift 2, Shift 3, and Shift 4.
+5. Click **Analyze** and inspect both sub-tabs:
+   - **Payroll Reconciliation:** Compares original payroll figures against the populated results and displays the Difference column (rows with differences are highlighted for immediate review).
+   - **Timekeeping (31-Day Grid):** Displays a full 2-row header (Date and Day of Week). **Sunday** columns are shaded light green matching the original Excel sheet, **Holidays** are shaded light blue, and **Compensatory Working Days** are shaded light purple.
+   - Attendance symbol rules: The app preserves exact fractional attendance days (e.g. `0.63`), enters `X` for full paid days (including paid holidays), `N` for half days, and does not output `"L"`. You can double-click any cell on the 31-day grid to edit manually (Shift 2/3 automatically blocks entries on holidays and Sundays).
+6. When switching to a new period, if employees on `B_CC+OT` are not present in the reconciliation payroll, a yellow banner will appear — you must explicitly choose **Keep Existing** or **Clear Attendance** before writing.
+7. Click **Update Original File (Auto Backup)** and confirm. The app backs up the original file, updates only the attendance cell range, and verifies all formulas immediately after writing.
+
+### Tab 3 — Master Employee Directory
+
+**Goal:** Maintain a standardized shared employee directory for bank account matching (especially required for Salary Advance sheets that lack a Bank Account Number column).
+
+- **Search & Filter:** Quickly search by Employee ID, Full Name (with or without accents), Bank Account Number, or Department; filter by **All / Active / Hidden**.
+- **Add / Edit / Hide or Unhide:** Preserves leading zeros in Employee IDs and Bank Account Numbers, supports special employee codes such as `4/7/2012`, and automatically prevents duplicate Employee IDs and Bank Account Numbers.
+- **Sync from Excel (Safe 2-Step Process):** Click **Sync from Excel** → select source file and sheet → click **Preview Changes** to inspect additions, updates, or duplicate-key warnings → updates are only applied when you click **Confirm Save**, with an automatic backup created beforehand.
+- **Change History:** Tracks who added, edited, or hid/unhid an employee and when.
+
+### Tab 4 — Reports & Backups
+
+- **Recent Reconciliation Reports:** Displays the latest `.xlsx` reports. Select a row and click **Open in Excel** or **Open Folder**.
+- **Timestamped Backups:** Centralized management of all backups for Master Employee Directory, Payroll Disbursement, and Timekeeping.
+  - **Restore:** Select a backup → click **Restore** → choose the target file and confirm. The app always verifies backup integrity, blocks file extension mismatches, and creates an extra safety copy of the current file before restoring.
+  - **Clean Up Old Backups:** Deletes only backups older than the configured retention period, while **strictly protecting all backups under 7 days old** and **always retaining at least the 1 most recent backup per original file**.
+- **Open Logs Folder:** Quickly opens `data/logs/` when you need to inspect or send technical logs.
 
 ---
 
-## 4. Xử lý sự cố thường gặp
+## 3. Mandatory Safety Rules to Remember
 
-| Tình huống gặp phải | Nguyên nhân phổ biến | Cách xử lý nhanh |
+1. **Never decide on behalf of the accountant (especially Exception `X5`):**
+   - When an employee exists in the bank template file but is **not in the current period's payroll or salary advance**, the app always warns and classifies it as **`X5`**, **never pre-selects an action**, and temporarily disables **Export Files**.
+   - The accountant must explicitly choose 1 of 4 actions:
+     - **Skip:** Do not overwrite this row in the export file.
+     - **Keep Existing:** Keep the current value of this row in the export file.
+     - **Set to 0:** Write `0` into the amount cell *(note: many banks reject transfer rows with a 0 amount)*.
+     - **Clear Value:** Clear the amount cell for this row in the export file.
+   - If you choose **Skip** or **Keep Existing** for a row that still has a prior amount in the bank template, a yellow warning is shown and that prior amount is clearly included in the **Actual Total in Export File** card to prevent accidental transfers.
+2. **Strict protection of original bank templates during Payroll Disbursement:**
+   - The app **never modifies original bank template files in place**. All output is copied into new files inside `data/output/`, followed by cell-by-cell verification and actual column-sum reconciliation. If even a single cell mismatch is detected, the app automatically deletes the newly generated file so you never upload a faulty file to the bank.
+3. **Automatic Backup and Auto-Rollback for Timekeeping (`B_CC+OT`):**
+   - Before writing to the payroll workbook, the app always saves a timestamped backup in `data/backup/` while preserving the original `.xls`/`.xlsx` format.
+   - After writing, the app verifies all structural formulas, row 5 dates, payroll reconciliation totals, and ensures 0 new formula errors. If any error occurs, the app **automatically restores 100% of the original file from the backup**.
+
+---
+
+## 4. Common Troubleshooting
+
+| Issue Encountered | Common Cause | Quick Fix |
 |---|---|---|
-| **Báo tệp đang được mở hoặc bị khóa** | Tệp bảng lương hoặc tệp mẫu ngân hàng đang mở trong một cửa sổ Microsoft Excel khác. | Đóng tệp đó trên Microsoft Excel (nhớ lưu nếu cần), sau đó bấm **Phân tích** hoặc **Xuất tệp / Cập nhật** lại. |
-| **Báo tệp chỉ đọc (Read-only)** | Tệp bị đặt thuộc tính chỉ đọc hoặc nằm trên thư mục mạng không có quyền ghi. | Nháy chuột phải vào tệp → chọn **Properties** → bỏ tích **Read-only** → bấm **OK**, hoặc chép tệp sang ổ đĩa trên máy để làm việc. |
-| **Báo ô công thức chưa có giá trị tính sẵn** | Tệp `.xlsx` được xuất từ phần mềm khác chưa được Excel tính lại và lưu kết quả. | Mở tệp bằng **Microsoft Excel** → nhấn tổ hợp phím **`Ctrl + Alt + F9`** để Excel tính lại toàn bộ → nhấn **`Ctrl + S`** để lưu → đóng Excel rồi nạp lại vào PayrollSuite. |
-| **Nút Xuất tệp bị mờ (chưa cho ghi)** | Còn ngoại lệ chưa chọn phương án (như `X5`, `X3`, `X1`) hoặc phát hiện lỗi chặn `X8` (trùng Số thẻ / trùng Số tài khoản / Số tài khoản hỏng dạng `2.434E+11`). | Đọc thông báo ở thanh dưới cùng và xử lý đủ các dòng ở ngăn **Ngoại lệ**. Với lỗi `X8`, sửa sạch dòng trùng hoặc số tài khoản hỏng trên tệp Excel rồi bấm **Phân tích** lại. |
-| **Cảnh báo giao dịch ghi dở dang khi vừa mở phần mềm** | Lần chạy trước bị mất điện hoặc tắt máy đột ngột đúng lúc đang cập nhật tệp chấm công. | Bấm nút mở **Báo cáo và Sao lưu** trên hộp thoại để kiểm tra tệp bảng lương và dùng chức năng **Khôi phục** từ bản sao lưu gần nhất nếu cần. |
-| **Cần xem chi tiết lỗi để gửi hỗ trợ kỹ thuật** | Phần mềm không hiện bảng thông số kỹ thuật rối mắt trên giao diện mà ghi đầy đủ ra tệp nhật ký. | Vào **Tab 4 — Báo cáo và Sao lưu** → bấm **Mở thư mục nhật ký** (thư mục `data/logs/`), gửi tệp nhật ký theo ngày mới nhất cho bộ phận hỗ trợ. |
+| **File is open or locked** | The payroll workbook or bank template is currently open in another Microsoft Excel window. | Close the file in Microsoft Excel (save first if needed), then click **Analyze** or **Export / Update** again. |
+| **File is Read-only** | The file has the Read-only attribute set or resides on a network folder without write permissions. | Right-click the file → **Properties** → uncheck **Read-only** → **OK**, or copy the file to a local drive. |
+| **Formula cells have no cached values** | The `.xlsx` file was exported from another system without Excel recalculating and saving cached values. | Open the file in **Microsoft Excel** → press **`Ctrl + Alt + F9`** to force full recalculation → press **`Ctrl + S`** to save → close Excel and reload in PayrollSuite. |
+| **Export button is disabled** | Unresolved exceptions remain (e.g., `X5`, `X3`, `X1`) or a blocking `X8` error was detected (duplicate Employee ID / duplicate Bank Account / corrupted scientific-notation account like `2.434E+11`). | Read the status message at the bottom and resolve all items in the **Exceptions** panel. For `X8`, fix the duplicate or corrupted account number in Excel and click **Analyze** again. |
+| **Interrupted write transaction warning on startup** | A previous session lost power or closed unexpectedly while updating a timekeeping workbook. | Click **Reports & Backups** in the dialog to inspect the payroll workbook and use **Restore** from the latest backup if needed. |
+| **Need detailed error info for technical support** | The app hides verbose technical traces from the UI and writes full diagnostics to log files. | Go to **Tab 4 — Reports & Backups** → click **Open Logs Folder** (`data/logs/`), and send the latest daily log file to support. |
