@@ -1,4 +1,4 @@
-# PayrollSuite v2.0 — User Guide for Accounting
+# PayrollSuite v1.0 — User Guide for Accounting
 
 > **Vietnamese User Guide:** A formatted Vietnamese PDF guide (`HUONG_DAN_SU_DUNG.pdf`) is included in the project folder and the Release ZIP package for easy reading after extraction.
 
