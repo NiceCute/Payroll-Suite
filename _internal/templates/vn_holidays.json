@@ -1,0 +1,54 @@
+{
+  "_comment": "Lich nghi le Viet Nam cho phan he Cham cong B_CC+OT. Ngay le duong lich co dinh ap dung moi nam; ngay le Am lich (Tet Nguyen dan, Gio To Hung Vuong) va ngay lien ke Quoc khanh phai cau hinh theo tung nam theo thong bao cua Chinh phu / cong ty. Ngay le trung ngay nghi hang tuan duoc tu dong nghi bu vao ngay lam viec ke tiep.",
+  "weekly_rest_weekdays": [6],
+  "compensate_rest_day_holidays": true,
+  "fixed_solar": [
+    {"month": 1, "day": 1, "name": "Tết Dương lịch"},
+    {"month": 4, "day": 30, "name": "Ngày Chiến thắng 30/4"},
+    {"month": 5, "day": 1, "name": "Quốc tế Lao động 1/5"},
+    {"month": 9, "day": 2, "name": "Quốc khánh 2/9"},
+    {"month": 11, "day": 24, "name": "Ngày Văn hóa Việt Nam"}
+  ],
+  "years": {
+    "2025": {
+      "lunar": [
+        {"date": "2025-01-27", "name": "Tết Nguyên đán"},
+        {"date": "2025-01-28", "name": "Tết Nguyên đán"},
+        {"date": "2025-01-29", "name": "Tết Nguyên đán"},
+        {"date": "2025-01-30", "name": "Tết Nguyên đán"},
+        {"date": "2025-01-31", "name": "Tết Nguyên đán"},
+        {"date": "2025-04-07", "name": "Giỗ Tổ Hùng Vương (10/3 ÂL)"}
+      ],
+      "extra": [
+        {"date": "2025-09-01", "name": "Quốc khánh (ngày liền kề)"}
+      ]
+    },
+    "2026": {
+      "lunar": [
+        {"date": "2026-02-16", "name": "Tết Nguyên đán"},
+        {"date": "2026-02-17", "name": "Tết Nguyên đán"},
+        {"date": "2026-02-18", "name": "Tết Nguyên đán"},
+        {"date": "2026-02-19", "name": "Tết Nguyên đán"},
+        {"date": "2026-02-20", "name": "Tết Nguyên đán"},
+        {"date": "2026-04-26", "name": "Giỗ Tổ Hùng Vương (10/3 ÂL)"}
+      ],
+      "extra": [
+        {"date": "2026-09-01", "name": "Quốc khánh (ngày liền kề)"}
+      ]
+    },
+    "2027": {
+      "_note": "Du kien - can ke toan xac nhan theo thong bao chinh thuc cua cong ty.",
+      "lunar": [
+        {"date": "2027-02-05", "name": "Tết Nguyên đán"},
+        {"date": "2027-02-06", "name": "Tết Nguyên đán"},
+        {"date": "2027-02-07", "name": "Tết Nguyên đán"},
+        {"date": "2027-02-08", "name": "Tết Nguyên đán"},
+        {"date": "2027-02-09", "name": "Tết Nguyên đán"},
+        {"date": "2027-04-16", "name": "Giỗ Tổ Hùng Vương (10/3 ÂL)"}
+      ],
+      "extra": [
+        {"date": "2027-09-03", "name": "Quốc khánh (ngày liền kề)"}
+      ]
+    }
+  }
+}
