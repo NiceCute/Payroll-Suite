@@ -1,0 +1,5 @@
+# PayrollSuite v2.0 — Pinned dependencies (Python 3.12+ 64-bit on Windows)
+PySide6==6.10.2
+openpyxl==3.1.5
+xlrd==2.0.2
+pywin32==311
